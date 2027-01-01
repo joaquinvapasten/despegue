@@ -217,5 +217,5 @@ if (window.top !== window.self) raiz.textContent = 'Abre la app en su propia pes
 else {
   app.pintar();
   if (app.ruta[0] === 'demo') app.entrar(new AlmacenDemo());
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { /* sin él la app funciona igual, solo que necesita conexión */ });
 }
