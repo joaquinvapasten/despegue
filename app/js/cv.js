@@ -62,7 +62,7 @@ function editor(app, persona, id) {
       app.pdfAbierto = url;
       const nombre = `CV ${cv.perfil.json.nombre} - ${cv.versiones[id].json.nombre}.pdf`;
       pdf.replaceChildren(h('div', { clase: 'acciones' }, h('a', { href: url, target: '_blank', clase: 'boton' }, 'Abrir en otra pestaña'), h('a', { href: url, download: nombre, clase: 'boton' }, 'Descargar')),
-        h('iframe', { src: url, title: nombre }));
+        h('iframe', { src: `${url}#navpanes=0&view=FitH`, title: nombre }));
     } catch (x) { avisar(x.message, { error: true }); e.target.disabled = false; }
   };
 
